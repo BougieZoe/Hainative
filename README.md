@@ -1,164 +1,103 @@
-<div align="center">
+# 🏝️ Hainative
+<img width="480" height="273" alt="Hainative_xs" src="https://github.com/user-attachments/assets/618257e4-22c9-4c79-8c05-81195d16382f" />
 
-# 3DP AGENT
+> *An island that doesn't exist yet. But it will.*
 
-**a place to see, feel, and question a 3D print before it exists**
 
-<br>
 
-<img src="test.gif" alt="3DP Agent" width="780">
 
-<br><br>
 
-[![live demo](https://img.shields.io/badge/live-demo-00C7B7?style=flat-square&logo=vercel&logoColor=white)](https://3dp-agent.vercel.app)
-[![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/BougieZoe/3DP-Agent-/blob/main/LICENSE)
-[![stars](https://img.shields.io/github/stars/BougieZoe/3DP-Agent-?style=flat-square&color=yellow)](https://github.com/BougieZoe/3DP-Agent-/stargazers)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev)
-[![Three.js](https://img.shields.io/badge/Three.js-r184-000000?style=flat-square&logo=threedotjs)](https://threejs.org)
+**Hainative** is a 3D interactive web experience built on [Three.js](https://threejs.org/) — a living, breathing digital twin of Hainan Island, China's southernmost tropical paradise.
 
-<br>
-
-**[→ 3dp-agent.vercel.app](https://3dp-agent.vercel.app)**
-
-</div>
-
-<br>
+Cloud rolls in. Cloud rolls out. The island appears.
 
 ---
 
-<br>
+## What is this?
 
-Upload an STL. See it move. Ask it questions.
+A few weeks ago I learned Three.js existed.  
+A few hours later I was building a 3D island.  
+This is that island.
 
-No account. No cloud. No waiting.  
-Everything runs in your browser.
+The vision: an immersive portal for Hainan's hidden gems — local teas, tropical foods, coastal produce — presented to the world not through a boring e-commerce grid, but through **a world you can explore**.
 
-<br>
-
----
-
-<br>
-
-## what it does
-
-<br>
-
-**free — no key needed**
-
-| | |
-|:--|:--|
-| wall thickness | catches regions too thin to survive printing |
-| overhang | flags faces beyond 45° — support territory |
-| volume & mass | material usage, weight estimate |
-| dimensions | exact XYZ in mm |
-| watertight | open mesh detection |
-| quick report | settings, material, time — instant |
-
-<br>
-
-**AI chat — your key, your choice**
-
-Point it at Claude, OpenAI, or Gemini.  
-Ask what you actually want to know:
-
-> *"Where will this warp?"*  
-> *"Is PETG the right call here?"*  
-> *"How do I get rid of most of the support?"*
-
-The AI sees the real geometry — not just the filename.  
-Your key stays in your browser. Nothing leaves your machine.
-
-<br>
+Hover over the mountains → Wuzhishan red tea appears.  
+Drift south to Sanya → fresh tropical fruit.  
+The island breathes. So does the business.
 
 ---
 
-<br>
-
-## how it works
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#a3c4f3', 'primaryBorderColor': '#2c5aa6', 'lineColor': '#5a8ddf'}}}%%
-flowchart LR
-    User[User] -->|drag STL| Browser[Browser App]
-    Browser --> STL[STL Loader]
-    Browser --> Rules[Rule Engine]
-    Rules -->|fast path| Result[Local Analysis<br/>thickness · overhang · volume]
-    Rules -->|needs AI| AI[AI API]
-    AI --> Models[Claude · OpenAI · Gemini]
-    Result --> Report[Quick Report]
-    Models --> Chat[AI Chat Answer]
-```
-
-<br>
-
----
-
-<br>
-
-## stack
+## Current state
 
 ```
-React 19 · TypeScript · Three.js · React Three Fiber · Tailwind v4 · Vite 7
+✅ Mist intro animation
+✅ 3D terrain with elevation & vertex colors  
+✅ Animated ocean (deep navy → turquoise gradient)
+✅ Mouse parallax camera
+🚧 Actual Hainan coastline shape
+🚧 Region-based hover interactions
+🚧 Product catalog integration
+🚧 AI concierge agent ("ask the island anything")
 ```
-
-<br>
 
 ---
 
-<br>
+## The idea (in one paragraph)
 
-## run it
+Hainan has incredible tea, food, and coastline — and zero international brand presence. Most local producers don't advertise. The ones that do, post bad videos. **Hainative** is the interface layer between Hainan's best products and the global market: part discovery experience, part trading platform, part vibe.
+
+Think: *Google Earth × Ghibli × Shopify*, but make it an island.
+
+---
+
+## Come build on the island 🏄
+
+This repo is open.
+
+I'm learning Three.js in public. The terrain is rough (literally). The mountains are suspiciously round. The coastline is more "oval" than "Hainan-shaped."
+
+**PRs welcome for:**
+- Better Hainan coastline geometry (GeoJSON → Three.js anyone?)
+- Perlin noise terrain (it's currently vibing on sin/cos)
+- Region click/hover interactions
+- Mobile touch support
+- Anything that makes the island more alive
+
+If you want to vibe-code on a digital beach, this is your repo.  
+I'll build the AI version of you so you never have to leave. 🤖🌴
+
+---
+
+## Stack
+
+- [Three.js](https://threejs.org/) `v0.160` — 3D rendering
+- Vanilla HTML/JS — zero build step, just open and run
+- Your browser — that's it
 
 ```bash
-git clone https://github.com/BougieZoe/3DP-Agent-
-cd 3DP-Agent-
-pnpm install
-pnpm dev
+# run locally
+open Hainative.app.html
+# yes, really. that's the whole setup.
 ```
 
-Add your AI key inside the app. Everything else works out of the box.
+---
 
-<br>
+## Commercial roadmap
+
+| Phase | What |
+|-------|------|
+| 🏝️ **Island** | Interactive 3D Hainan map with regional product discovery |
+| 🍃 **Leaf** | Hainan tea & food export marketplace for international buyers |
+| 🤖 **Agent** | AI sourcing agent — "find me 200kg of Wuzhishan red tea" |
+| 🌐 **Platform** | White-label for other regional producers across Southeast Asia |
 
 ---
 
-<br>
+## Made in Hainan ☀️
 
-## who it's for
-
-Designers catching issues before handoff.  
-Engineers who want a second opinion fast.  
-Manufacturers reviewing files before they quote.  
-Anyone who's had a print fail and didn't know why.
-
-<br>
+Built on an island. Powered by coconuts and Claude.  
+[hainative.app](https://hainative.app) *(coming soon)*
 
 ---
 
-<br>
-
-## roadmap
-
-- [ ] PDF export
-- [ ] slicer settings output
-- [ ] batch analysis
-- [ ] cost estimation by material
-
-<br>
-
----
-
-<br>
-
-## license
-
-MIT.  
-If this saves you a failed print, a ⭐ is appreciated.
-
-<br>
-
----
-
-<div align="center">
-<sub>EN · 日本語 · 中文 · <a href="https://github.com/BougieZoe">@BougieZoe</a></sub>
-</div>
+*"The best time to build a 3D island was 10 years ago. The second best time is when you've had Three.js open for 20 minutes."*
